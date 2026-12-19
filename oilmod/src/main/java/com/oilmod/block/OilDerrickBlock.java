@@ -1,6 +1,6 @@
 package com.oilmod.block;
 
-import com.mojang.serialization.MapCodec;
+import com.oilmod.Msg;
 import com.oilmod.ModBlocks;
 import com.oilmod.ModItems;
 import com.oilmod.oil.OilDeposits;
@@ -26,7 +26,6 @@ import net.minecraft.world.phys.BlockHitResult;
  * and put an oil tank next to it. Every 2 seconds it pumps 1000 mB into the tank.
  */
 public class OilDerrickBlock extends Block {
-	public static final MapCodec<OilDerrickBlock> CODEC = simpleCodec(OilDerrickBlock::new);
 	public static final int MAX_FUEL = 8;
 	public static final IntegerProperty FUEL = IntegerProperty.create("fuel", 0, MAX_FUEL);
 	private static final int PUMP_MB = 1000;
@@ -34,11 +33,6 @@ public class OilDerrickBlock extends Block {
 	public OilDerrickBlock(Properties properties) {
 		super(properties);
 		registerDefaultState(stateDefinition.any().setValue(FUEL, 0));
-	}
-
-	@Override
-	protected MapCodec<? extends Block> codec() {
-		return CODEC;
 	}
 
 	@Override
@@ -84,10 +78,10 @@ public class OilDerrickBlock extends Block {
 		if (level instanceof ServerLevel server) {
 			OilDeposits.Deposit d = OilDeposits.nearest(server, pos, OilDeposits.RADIUS);
 			if (d == null) {
-				player.displayClientMessage(
+				Msg.overlay(player, 
 						Component.translatable("message.oilmod.derrick.nodeposit", state.getValue(FUEL)), true);
 			} else {
-				player.displayClientMessage(Component.translatable("message.oilmod.derrick.ok",
+				Msg.overlay(player, Component.translatable("message.oilmod.derrick.ok",
 						state.getValue(FUEL), d.remaining()), true);
 			}
 		}

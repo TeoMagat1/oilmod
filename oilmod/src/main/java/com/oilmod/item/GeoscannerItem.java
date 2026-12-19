@@ -1,5 +1,6 @@
 package com.oilmod.item;
 
+import com.oilmod.Msg;
 import com.oilmod.oil.OilDeposits;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -23,7 +24,7 @@ public class GeoscannerItem extends Item {
 		if (level instanceof ServerLevel server) {
 			OilDeposits.Deposit d = OilDeposits.nearest(server, player.blockPosition(), SCAN_RADIUS);
 			if (d == null) {
-				player.displayClientMessage(Component.translatable("message.oilmod.scan.none"), true);
+				Msg.overlay(player, Component.translatable("message.oilmod.scan.none"), true);
 			} else {
 				double dx = d.x() - player.getX();
 				double dz = d.z() - player.getZ();
@@ -34,7 +35,7 @@ public class GeoscannerItem extends Item {
 
 				double frac = (double) d.remaining() / OilDeposits.MAX_TOTAL;
 				String r = frac < 0.33 ? "poor" : frac < 0.66 ? "medium" : "rich";
-				player.displayClientMessage(Component.translatable("message.oilmod.scan.found", arrow,
+				Msg.overlay(player, Component.translatable("message.oilmod.scan.found", arrow,
 						(int) dist, Component.translatable("richness.oilmod." + r)), true);
 			}
 			player.getCooldowns().addCooldown(player.getItemInHand(hand), 20);

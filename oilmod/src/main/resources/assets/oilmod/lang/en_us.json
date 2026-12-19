@@ -20,5 +20,6 @@
   "mode.oilmod.refinery.0": "gasoline",
   "mode.oilmod.refinery.1": "plastic",
   "mode.oilmod.refinery.2": "lubricant",
-  "mode.oilmod.refinery.3": "bitumen"
+  "mode.oilmod.refinery.3": "bitumen",
+  "itemGroup.oilmod": "Oil Mod"
 }

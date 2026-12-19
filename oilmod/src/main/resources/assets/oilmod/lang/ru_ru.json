@@ -20,5 +20,6 @@
   "mode.oilmod.refinery.0": "бензин",
   "mode.oilmod.refinery.1": "пластик",
   "mode.oilmod.refinery.2": "смазка",
-  "mode.oilmod.refinery.3": "битум"
+  "mode.oilmod.refinery.3": "битум",
+  "itemGroup.oilmod": "Нефть"
 }

@@ -1,9 +1,14 @@
 package com.oilmod;
 
-import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
+import net.fabricmc.api.ModInitializer;
 
 public class OilMod implements ModInitializer {
 	public static final String MOD_ID = "oilmod";
@@ -17,20 +22,22 @@ public class OilMod implements ModInitializer {
 		ModBlocks.init();
 		ModItems.init();
 
-		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
-				.register(e -> e.accept(ModItems.GEOSCANNER));
-		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(e -> {
-			e.accept(ModBlocks.OIL_DERRICK);
-			e.accept(ModBlocks.OIL_TANK);
-			e.accept(ModBlocks.OIL_REFINERY);
-		});
-		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS)
-				.register(e -> e.accept(ModBlocks.ASPHALT));
-		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register(e -> {
-			e.accept(ModItems.GASOLINE);
-			e.accept(ModItems.PLASTIC);
-			e.accept(ModItems.LUBRICANT);
-			e.accept(ModItems.BITUMEN);
-		});
+		CreativeModeTab tab = CreativeModeTab.builder()
+				.title(Component.translatable("itemGroup.oilmod"))
+				.icon(() -> new ItemStack(ModItems.GEOSCANNER))
+				.displayItems((params, output) -> {
+					output.accept(ModItems.GEOSCANNER);
+					output.accept(ModBlocks.OIL_DERRICK);
+					output.accept(ModBlocks.OIL_TANK);
+					output.accept(ModBlocks.OIL_REFINERY);
+					output.accept(ModBlocks.ASPHALT);
+					output.accept(ModItems.GASOLINE);
+					output.accept(ModItems.PLASTIC);
+					output.accept(ModItems.LUBRICANT);
+					output.accept(ModItems.BITUMEN);
+				})
+				.build();
+		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB,
+				ResourceKey.create(Registries.CREATIVE_MODE_TAB, id("main")), tab);
 	}
 }

@@ -1,6 +1,6 @@
 package com.oilmod.block;
 
-import com.mojang.serialization.MapCodec;
+import com.oilmod.Msg;
 import com.oilmod.ModBlocks;
 import com.oilmod.ModItems;
 import net.minecraft.core.BlockPos;
@@ -25,17 +25,11 @@ import net.minecraft.world.phys.BlockHitResult;
  * Modes: 0 gasoline, 1 plastic, 2 lubricant, 3 bitumen.
  */
 public class OilRefineryBlock extends Block {
-	public static final MapCodec<OilRefineryBlock> CODEC = simpleCodec(OilRefineryBlock::new);
 	public static final IntegerProperty MODE = IntegerProperty.create("mode", 0, 3);
 
 	public OilRefineryBlock(Properties properties) {
 		super(properties);
 		registerDefaultState(stateDefinition.any().setValue(MODE, 0));
-	}
-
-	@Override
-	protected MapCodec<? extends Block> codec() {
-		return CODEC;
 	}
 
 	@Override
@@ -54,7 +48,7 @@ public class OilRefineryBlock extends Block {
 		if (!level.isClientSide()) {
 			int mode = (state.getValue(MODE) + 1) % 4;
 			level.setBlock(pos, state.setValue(MODE, mode), Block.UPDATE_ALL);
-			player.displayClientMessage(Component.translatable("message.oilmod.refinery",
+			Msg.overlay(player, Component.translatable("message.oilmod.refinery",
 					Component.translatable("mode.oilmod.refinery." + mode)), true);
 		}
 		return InteractionResult.SUCCESS;
