@@ -22,7 +22,7 @@ public class OilMod implements ModInitializer {
 		ModBlocks.init();
 		ModItems.init();
 
-		CreativeModeTab tab = CreativeModeTab.builder()
+		CreativeModeTab tab = CreativeModeTab.builder(CreativeModeTab.Row.TOP, 0)
 				.title(Component.translatable("itemGroup.oilmod"))
 				.icon(() -> new ItemStack(ModItems.GEOSCANNER))
 				.displayItems((params, output) -> {
