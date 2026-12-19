@@ -1,0 +1,31 @@
+{
+  "variants": {
+    "fuel=0": {
+      "model": "oilmod:block/oil_derrick"
+    },
+    "fuel=1": {
+      "model": "oilmod:block/oil_derrick_on"
+    },
+    "fuel=2": {
+      "model": "oilmod:block/oil_derrick_on"
+    },
+    "fuel=3": {
+      "model": "oilmod:block/oil_derrick_on"
+    },
+    "fuel=4": {
+      "model": "oilmod:block/oil_derrick_on"
+    },
+    "fuel=5": {
+      "model": "oilmod:block/oil_derrick_on"
+    },
+    "fuel=6": {
+      "model": "oilmod:block/oil_derrick_on"
+    },
+    "fuel=7": {
+      "model": "oilmod:block/oil_derrick_on"
+    },
+    "fuel=8": {
+      "model": "oilmod:block/oil_derrick_on"
+    }
+  }
+}

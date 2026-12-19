@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "oilmod",
+  "version": "${version}",
+  "name": "Oil Mod",
+  "description": "Oil deposits, geoscanner, derrick, tanks and a refinery.",
+  "authors": [
+    "you"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.oilmod.OilMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.0",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

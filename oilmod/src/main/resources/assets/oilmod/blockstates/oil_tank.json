@@ -1,0 +1,55 @@
+{
+  "variants": {
+    "level=0": {
+      "model": "oilmod:block/oil_tank_0"
+    },
+    "level=1": {
+      "model": "oilmod:block/oil_tank_1"
+    },
+    "level=2": {
+      "model": "oilmod:block/oil_tank_1"
+    },
+    "level=3": {
+      "model": "oilmod:block/oil_tank_1"
+    },
+    "level=4": {
+      "model": "oilmod:block/oil_tank_1"
+    },
+    "level=5": {
+      "model": "oilmod:block/oil_tank_1"
+    },
+    "level=6": {
+      "model": "oilmod:block/oil_tank_2"
+    },
+    "level=7": {
+      "model": "oilmod:block/oil_tank_2"
+    },
+    "level=8": {
+      "model": "oilmod:block/oil_tank_2"
+    },
+    "level=9": {
+      "model": "oilmod:block/oil_tank_2"
+    },
+    "level=10": {
+      "model": "oilmod:block/oil_tank_2"
+    },
+    "level=11": {
+      "model": "oilmod:block/oil_tank_2"
+    },
+    "level=12": {
+      "model": "oilmod:block/oil_tank_3"
+    },
+    "level=13": {
+      "model": "oilmod:block/oil_tank_3"
+    },
+    "level=14": {
+      "model": "oilmod:block/oil_tank_3"
+    },
+    "level=15": {
+      "model": "oilmod:block/oil_tank_3"
+    },
+    "level=16": {
+      "model": "oilmod:block/oil_tank_3"
+    }
+  }
+}
