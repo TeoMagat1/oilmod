@@ -1,0 +1,95 @@
+name: Build Oilmod JAR
+
+"on":
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Compile Oilmod
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Install Java 25
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Install Gradle 9.9.1
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '9.9.1'
+
+      - name: Extract source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$GITHUB_WORKSPACE/oilmod-source-0.2.0.zip"
+
+          if [[ ! -f "$archive" ]]; then
+            echo "::error::File oilmod-source-0.2.0.zip is missing from the repository root."
+            echo "Files found in repository:"
+            find "$GITHUB_WORKSPACE" -maxdepth 2 -type f -print | sort
+            exit 1
+          fi
+
+          project_root="$RUNNER_TEMP/oilmod-source"
+          mkdir -p "$project_root"
+          unzip -q "$archive" -d "$project_root"
+
+          build_file="$(find "$project_root" -type f -name build.gradle -print -quit)"
+          if [[ -z "$build_file" ]]; then
+            echo "::error::build.gradle was not found inside oilmod-source-0.2.0.zip."
+            find "$project_root" -maxdepth 4 -type f -print | sort
+            exit 1
+          fi
+
+          project_dir="${build_file%/build.gradle}"
+          for required_file in settings.gradle gradle.properties src/main/resources/fabric.mod.json; do
+            if [[ ! -f "$project_dir/$required_file" ]]; then
+              echo "::error::Required project file is missing: $required_file"
+              exit 1
+            fi
+          done
+
+          echo "OILMOD_PROJECT_DIR=$project_dir" >> "$GITHUB_ENV"
+          echo "Found project at: $project_dir"
+
+      - name: Build mod
+        shell: bash
+        run: gradle --no-daemon --stacktrace -p "$OILMOD_PROJECT_DIR" build
+
+      - name: Prepare installable mod JAR
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/dist"
+          find "$OILMOD_PROJECT_DIR/build/libs" -maxdepth 1 -type f \
+            -name 'oilmod-*.jar' ! -name '*-sources.jar' \
+            -exec cp {} "$GITHUB_WORKSPACE/dist/" \;
+
+          if ! find "$GITHUB_WORKSPACE/dist" -maxdepth 1 -type f -name '*.jar' -print -quit | grep -q .; then
+            echo "::error::Build finished but no installable oilmod JAR was created."
+            echo "Files in build/libs:"
+            find "$OILMOD_PROJECT_DIR/build/libs" -maxdepth 1 -type f -print || true
+            exit 1
+          fi
+
+          ls -lh "$GITHUB_WORKSPACE/dist"
+
+      - name: Upload installable JAR
+        uses: actions/upload-artifact@v7
+        with:
+          name: oilmod-0.2.0
+          path: dist/*.jar
+          if-no-files-found: error
+          retention-days: 14
