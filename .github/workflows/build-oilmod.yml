@@ -1,8 +1,9 @@
 name: Build Oilmod JAR
 
-on:
+"on":
   push:
-    branches: [main]
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -12,7 +13,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Check out repository
         uses: actions/checkout@v7
 
       - name: Set up Java 25
@@ -21,21 +22,18 @@ jobs:
           distribution: temurin
           java-version: '25'
 
-      - name: Extract the uploaded Oilmod project ZIP
+      - name: Find and extract project archive
         shell: bash
         run: |
           set -euo pipefail
-          echo "Files in repository:"
-          find . -maxdepth 2 -type f -print | sort
-
-          ZIP_FILE="$(find . -maxdepth 1 -type f -iname 'oilmod-enhanced-project*.zip' -print -quit)"
-          if [ -z "$ZIP_FILE" ]; then
-            echo "ERROR: Cannot find oilmod-enhanced-project*.zip in the repository root."
-            echo "Upload the ZIP file to the top level of the repository."
+          ZIP_FILE="$(find . -maxdepth 1 -type f \( -iname 'oilmod-enhanced-project*.zip' -o -iname 'oilmod-source*.zip' \) -print -quit)"
+          if [[ -z "$ZIP_FILE" ]]; then
+            ZIP_FILE="$(find . -maxdepth 1 -type f -iname '*.zip' -print -quit)"
+          fi
+          if [[ -z "$ZIP_FILE" ]]; then
+            echo "ERROR: No ZIP archive found in the repository root."
+            ls -la
             exit 1
           fi
-
           echo "Using archive: $ZIP_FILE"
-          mkdir -p project
-Скачивание началось
-
+          mkdir -p "$GITHUB_WORKSPACE/project"
