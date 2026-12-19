@@ -2,8 +2,7 @@ name: Build Oilmod JAR
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -13,27 +12,30 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - name: Checkout repository
+        uses: actions/checkout@v7
 
-      - uses: actions/setup-java@v6
+      - name: Set up Java 25
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '25'
 
-      - uses: gradle/actions/setup-gradle@v6
-        with:
-          gradle-version: '9.9.1'
-
-      - name: Extract source
+      - name: Extract the uploaded Oilmod project ZIP
+        shell: bash
         run: |
-          mkdir project
-          unzip -q oilmod-source-0.2.0.zip -d project
+          set -euo pipefail
+          echo "Files in repository:"
+          find . -maxdepth 2 -type f -print | sort
 
-      - name: Build mod
-        working-directory: project
-        run: gradle --no-daemon build
+          ZIP_FILE="$(find . -maxdepth 1 -type f -iname 'oilmod-enhanced-project*.zip' -print -quit)"
+          if [ -z "$ZIP_FILE" ]; then
+            echo "ERROR: Cannot find oilmod-enhanced-project*.zip in the repository root."
+            echo "Upload the ZIP file to the top level of the repository."
+            exit 1
+          fi
 
-      - uses: actions/upload-artifact@v7
-        with:
-          name: oilmod-0.2.0
-          path: project/build/libs/*.jar
+          echo "Using archive: $ZIP_FILE"
+          mkdir -p project
+Скачивание началось
+
